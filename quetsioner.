@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surat Hogwarts untukmu ✨</title>
+  <style>
+    body {
+      background: url('https://i.ibb.co/ZY9VFxv/parchment-gold.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Georgia', serif;
+      color: #3a2904;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card {
+      background-color: rgba(255, 248, 220, 0.8);
+      border: 2px solid #b8860b;
+      border-radius: 15px;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      box-shadow: 0 0 10px #d4af37;
+    }
+
+    h1 {
+      font-family: 'Cinzel Decorative', serif;
+      color: #7b5200;
+      text-shadow: 1px 1px #d4af37;
+    }
+
+    button {
+      background-color: #b8860b;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #d4af37;
+      color: #3a2904;
+    }
+
+    .question {
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .result {
+      font-size: 20px;
+      margin-top: 30px;
+      font-weight: bold;
+      color: #4b3300;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>✨ Surat Hogwarts ✨</h1>
+    <p>Jawab pertanyaan berikut, dan biarkan Topi Seleksi menentukan asramamu!</p>
+    
+    <form id="quizForm">
+      <div class="question">
+        <p>1. Kalau ada teman jatuhin bukunya di koridor, apa yang kamu lakukan?</p>
+        <label><input type="radio" name="q1" value="Hufflepuff"> Langsung bantu ambilin dong</label><br>
+        <label><input type="radio" name="q1" value="Slytherin"> Liat dulu, kalau dia musuh ya lewat aja</label><br>
+        <label><input type="radio" name="q1" value="Gryffindor"> Bantu, tapi sambil becanda biar nggak canggung</label><br>
+        <label><input type="radio" name="q1" value="Ravenclaw"> Observasi dulu kenapa bisa jatuh</label>
+      </div>
+
+      <div class="question">
+        <p>2. Dikasih PR potion ribet banget, kamu?</p>
+        <label><input type="radio" name="q2" value="Ravenclaw"> Coba eksperimen sampai ngerti</label><br>
+        <label><input type="radio" name="q2" value="Slytherin"> Nyontek punya orang tapi versi elegan</label><br>
+        <label><input type="radio" name="q2" value="Gryffindor"> Ngerjain bareng temen biar rame</label><br>
+        <label><input type="radio" name="q2" value="Hufflepuff"> Tetep ngerjain walau ngantuk</label>
+      </div>
+
+      <div class="question">
+        <p>3. Kalau kamu punya sapu terbang, kamu bakal...</p>
+        <label><input type="radio" name="q3" value="Gryffindor"> Balapan keliling Hogwarts dong!</label><br>
+        <label><input type="radio" name="q3" value="Ravenclaw"> Teliti aerodinamika-nya dulu</label><br>
+        <label><input type="radio" name="q3" value="Slytherin"> Gunain buat nguping orang penting</label><br>
+        <label><input type="radio" name="q3" value="Hufflepuff"> Antar surat buat semua orang 🥹</label>
+      </div>
+
+      <div class="question">
+        <p>4. Kalau lagi di pesta Hogwarts, kamu lebih suka...</p>
+        <label><input type="radio" name="q4" value="Hufflepuff"> Duduk dan nikmatin makanannya</label><br>
+        <label><input type="radio" name="q4" value="Gryffindor"> Joget di tengah Great Hall</label><br>
+        <label><input type="radio" name="q4" value="Slytherin"> Duduk santai, tapi ngatur strategi</label><br>
+        <label><input type="radio" name="q4" value="Ravenclaw"> Observasi interaksi sosial orang-orang</label>
+      </div>
+
+      <div class="question">
+        <p>5. Kamu disuruh pilih satu pelajaran favorit:</p>
+        <label><input type="radio" name="q5" value="Ravenclaw"> Charms — seru aja gitu</label><br>
+        <label><input type="radio" name="q5" value="Slytherin"> Potions — bisa bikin apa aja</label><br>
+        <label><input type="radio" name="q5" value="Hufflepuff"> Herbology — adem banget suasananya</label><br>
+        <label><input type="radio" name="q5" value="Gryffindor"> Defense Against the Dark Arts — berasa keren!</label>
+      </div>
+
+      <div class="question">
+        <p>6. Kalau dapet surat Hogwarts, hal pertama yang kamu lakukan?</p>
+        <label><input type="radio" name="q6" value="Gryffindor"> Langsung teriak satu rumah</label><br>
+        <label><input type="radio" name="q6" value="Ravenclaw"> Baca detailnya sampai huruf terakhir</label><br>
+        <label><input type="radio" name="q6" value="Slytherin"> Simpen diam-diam biar misterius</label><br>
+        <label><input type="radio" name="q6" value="Hufflepuff"> Nangis bahagia 🥹</label>
+      </div>
+
+      <button type="button" onclick="checkResult()">Lihat Asramamu 🪄</button>
+    </form>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function checkResult() {
+      const answers = document.querySelectorAll('input[type="radio"]:checked');
+      if (answers.length < 6) {
+        alert("Isi semua dulu dong~ 🪄");
+        return;
+      }
+
+      const scores = { Gryffindor: 0, Slytherin: 0, Ravenclaw: 0, Hufflepuff: 0 };
+      answers.forEach(a => scores[a.value]++);
+
+      let result = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+      let message = "";
+
+      switch(result) {
+        case "Gryffindor":
+          message = "🦁 Kamu Gryffindor! Samaan jieerrr 😎";
+          break;
+        case "Slytherin":
+          message = "🐍 Slytherin! Pantesan... Physcopat 😜";
+          break;
+        case "Ravenclaw":
+          message = "🦅 Ravenclaw! Cyuluun 💙";
+          break;
+        case "Hufflepuff":
+          message = "🦡 Hufflepuff! Yeee nguawur, padahal nggak ada baik-baiknya 😭";
+          break;
+      }
+
+      document.getElementById("result").innerHTML = message;
+    }
+  </script>
+
+</body>
+</html>
